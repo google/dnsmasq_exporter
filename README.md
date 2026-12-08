@@ -35,7 +35,7 @@ systemctl enable --now dnsmasq_exporter
 
 ```shell
 docker build -t dnsmasq_exporter .
-docker run --restart=unless-stopped --net=host dnsmasq_exporter
+docker run --restart=unless-stopped --net=host --volume /var/lib/misc/dnsmasq.leases:/var/lib/misc/dnsmasq.leases:ro dnsmasq_exporter
 ```
 
 Then, add the endpoint to your Prometheus configuration file:
